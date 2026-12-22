@@ -1,262 +1,89 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dial AR — SIM + SIP এক অ্যাপে | Version 85</title>
-<meta name="description" content="Dial AR Version 85 — SIM + SIP এক অ্যাপে। SIM1, SIM2 আর SIP কল একই ডায়ালার থেকে।">
-<meta property="og:title" content="Dial AR v85 — SIM + SIP Calling App">
-<meta property="og:description" content="এক অ্যাপ দিয়ে SIM আর SIP, দুইটাই ইউজ করতে পারবেন। Download করুন, আপডেট Telegram চ্যানেলে দেওয়া হবে।">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://mdabirhossen1111a-del.github.io/dial-ar/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Dial AR v85 — SIM + SIP Calling App">
-<meta name="twitter:description" content="এক অ্যাপ দিয়ে SIM আর SIP, দুইটাই ইউজ করতে পারবেন।">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dial AR v87 — SIM + SIP in One App</title>
+<meta name="description" content="Dial AR Version 87 — SIM + SIP calling in one app. App color, photo calling, improved call quality with FEC. Made by Md Abir Hossen.">
+<meta property="og:title" content="Dial AR v87 — SIM + SIP Calling App"><meta property="og:description" content="Download Dial AR v87. SIM and SIP calls from one beautiful dialer."><meta property="og:type" content="website"><meta property="og:url" content="https://mdabirhossen1111a-del.github.io/dial-ar/">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-size:14.5px;line-height:1.55;color:#232338;background:#f4f6fc;overflow-x:hidden}
-a{text-decoration:none}
-.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
-/* top bar */
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e6e8f5}
-.top-in{display:flex;align-items:center;gap:10px;padding:9px 0}
-.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ec2c8c,#2563eb);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
-.top b{font-size:16px}
-.top small{display:block;font-size:11.5px;color:#6b6f8a;line-height:1.2}
-.top nav{margin-left:auto;display:flex;gap:6px;align-items:center}
-.top nav a{font-size:13px;color:#3c3f5c;padding:6px 9px;border-radius:8px}
-.top nav a.dl{background:linear-gradient(90deg,#ec2c8c,#7c3aed);color:#fff;font-weight:700}
-@media(max-width:560px){.top nav a:not(.dl){display:none}}
-/* hero */
-.hero{background:linear-gradient(160deg,#fff0f7 0%,#eef3ff 55%,#e8fbff 100%);border-bottom:1px solid #e6e8f5}
-.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:34px 0 38px}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:24px 0 28px;gap:22px}}
-.pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.pill{font-size:13px;font-weight:800;letter-spacing:.4px;padding:6px 14px;border-radius:999px;color:#fff}
-.pill.sim{background:linear-gradient(90deg,#ec2c8c,#f97316)}
-.pill.sip{background:linear-gradient(90deg,#2563eb,#06b6d4)}
-.plus{font-size:16px;font-weight:800;color:#7c3aed}
-.pill.ver{background:#fff;color:#5b21b6;border:1px solid #ddd6fe}
-h1{font-size:31px;line-height:1.25;font-weight:800}
-h1 .pink{color:#db2777}h1 .blue{color:#2563eb}
-.sub{margin-top:10px;font-size:15px;color:#44475f;max-width:520px}
-.sub b{color:#232338}
-.cta{margin-top:18px;display:flex;flex-direction:column;gap:10px;max-width:430px}
-.btn{position:relative;z-index:2;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:rgba(14,165,233,.25);touch-action:manipulation;display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:14px;color:#fff;font-size:15px;font-weight:700;box-shadow:0 8px 20px rgba(60,40,160,.18)}
-.btn *{pointer-events:none}
-.btn small{display:block;font-size:12px;font-weight:500;opacity:.92;line-height:1.35}
-.btn .ic{font-size:20px;flex:none}
-.btn.dl{background:linear-gradient(90deg,#ec2c8c,#7c3aed 55%,#2563eb)}
-.btn.tg{background:linear-gradient(90deg,#0ea5e9,#2563eb)}
-.tg-note{font-size:13px;color:#3c4a6b;background:#e0f2fe;border:1px solid #bae6fd;padding:8px 12px;border-radius:10px}
-.ticks{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#44475f}
-.ticks span::before{content:"✓ ";color:#16a34a;font-weight:800}
-/* phone mockup */
-.phone{width:min(270px,82vw);margin:0 auto;background:#14142b;border-radius:34px;padding:10px;box-shadow:0 24px 50px rgba(37,32,110,.28)}
-.screen{background:linear-gradient(180deg,#1e1b4b,#312e81 45%,#0f2a5c);border-radius:26px;padding:16px 14px 18px;color:#fff;min-height:430px}
-.scr-top{display:flex;justify-content:space-between;font-size:11px;opacity:.85}
-.scr-title{text-align:center;margin-top:12px;font-size:15px;font-weight:800}
-.scr-sub{text-align:center;font-size:11.5px;opacity:.85;margin-top:2px}
-.chooser{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:16px}
-.ch{border-radius:12px;padding:9px 2px;text-align:center;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25)}
-.ch small{display:block;font-size:10px;font-weight:500;opacity:.85}
-.ch.on-sim{background:linear-gradient(135deg,#ec2c8c,#f97316);border-color:transparent}
-.ch.on-sip{background:linear-gradient(135deg,#2563eb,#06b6d4);border-color:transparent}
-.num{text-align:center;font-size:19px;letter-spacing:1px;margin:18px 0 4px;font-weight:600}
-.bal{text-align:center;font-size:11.5px;color:#a5f3fc}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-.key{background:rgba(255,255,255,.1);border-radius:50%;width:52px;height:52px;margin:0 auto;display:grid;place-items:center;font-size:17px;font-weight:600}
-.callbtn{width:58px;height:58px;border-radius:50%;margin:16px auto 0;background:linear-gradient(135deg,#22c55e,#16a34a);display:grid;place-items:center;font-size:24px}
-/* sections */
-section{padding:30px 0 6px}
-h2{font-size:20px;font-weight:800;text-align:center}
-.lead{text-align:center;font-size:13.5px;color:#6b6f8a;margin:5px auto 18px;max-width:560px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:640px){.duo{grid-template-columns:1fr}}
-.duo-card{background:#fff;border-radius:18px;padding:18px;border:1px solid #e6e8f5}
-.duo-card .tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;padding:4px 12px;border-radius:999px;margin-bottom:10px}
-.duo-card.sim{border-top:4px solid #ec2c8c}.duo-card.sim .tag{background:linear-gradient(90deg,#ec2c8c,#f97316)}
-.duo-card.sip{border-top:4px solid #2563eb}.duo-card.sip .tag{background:linear-gradient(90deg,#2563eb,#06b6d4)}
-.duo-card h3{font-size:16px;margin-bottom:7px}
-.duo-card ul{list-style:none;font-size:13.5px;color:#44475f}
-.duo-card li{padding:3px 0 3px 18px;position:relative}
-.duo-card li::before{content:"•";position:absolute;left:4px;color:#7c3aed;font-weight:800}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:640px){.steps{grid-template-columns:1fr}}
-.step{background:#fff;border:1px solid #e6e8f5;border-radius:16px;padding:16px;text-align:center}
-.step .n{width:30px;height:30px;margin:0 auto 8px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;background:linear-gradient(135deg,#ec2c8c,#2563eb)}
-.step h3{font-size:14.5px;margin-bottom:4px}
-.step p{font-size:13px;color:#6b6f8a}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid #e6e8f5;border-radius:16px;padding:16px}
-.card .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;color:#fff;margin-bottom:9px}
-.card h3{font-size:14.5px;margin-bottom:4px}
-.card p{font-size:13px;color:#6b6f8a}
-.notes{background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:16px 18px}
-.notes h3{font-size:15px;margin-bottom:8px}
-.notes li{font-size:13.5px;color:#5c4633;margin:5px 0 5px 18px}
-.banner{margin:28px 0 6px;border-radius:20px;padding:24px 20px;text-align:center;color:#fff;background:linear-gradient(120deg,#ec2c8c,#7c3aed 50%,#2563eb)}
-.banner h2{color:#fff}
-.banner p{font-size:13.5px;opacity:.94;margin:7px auto 16px;max-width:520px}
-.banner .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.banner a{background:#fff;color:#4c1d95;font-weight:800;font-size:14px;padding:11px 20px;border-radius:12px}
-.banner a.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.55)}
-footer{margin-top:30px;background:#17172e;color:#c7c9e0;text-align:center;padding:22px 16px;font-size:13px}
-footer b{color:#fff;font-size:14px}
-footer a{color:#7dd3fc;font-weight:700}
-</style>
-</head>
-<body>
-
-<header class="top">
-  <div class="wrap top-in">
-    <div class="logo">AR</div>
-    <div><b>Dial AR</b><small>SIM + SIP Dialer</small></div>
-    <nav>
-      <a href="#features">ফিচার</a>
-      <a href="#notes">নোট</a>
-      <a href="https://t.me/dialarapp" target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a class="dl" href="https://github.com/mdabirhossen1111a-del/dialduo/releases/download/v85.0/Dial-AR-v85.apk">⬇ Download v85</a>
-    </nav>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="wrap hero-in">
-    <div>
-      <div class="pills">
-        <span class="pill sim">📶 SIM</span><span class="plus">+</span>
-        <span class="pill sip">🌐 SIP</span>
-        <span class="pill ver">Version 85</span>
-      </div>
-      <h1><span class="pink">SIM</span> + <span class="blue">SIP</span><br>এক অ্যাপে দুইটাই</h1>
-      <p class="sub"><b>SIM+sip এক অ্যাপ দিয়ে দুইটাই ইউজ করতে পারবেন।</b> নম্বর ডায়াল করে SIM1, SIM2 অথবা SIP — যেটা দিয়ে খুশি কল করুন, একই ডায়ালার থেকে।</p>
-      <div class="cta">
-        <a class="btn dl" href="https://github.com/mdabirhossen1111a-del/dialduo/releases/download/v85.0/Dial-AR-v85.apk">
-          <span class="ic">⬇️</span>
-          <span>Dial AR Download করুন<small>Version 85 • SIM + SIP • Android APK</small></span>
-        </a>
-        <a class="btn tg" href="https://t.me/dialarapp" target="_blank" rel="noopener noreferrer">
-          <span class="ic">✈️</span>
-          <span>Telegram Channel-এ Join করুন<small>t.me/dialarapp</small></span>
-        </a>
-        <p class="tg-note">📢 অ্যাপের আপডেট ভার্সন এই চ্যানেলে দেওয়া হবে চাইলে জয়েন হতে পারেন</p>
-      </div>
-      <div class="ticks">
-        <span>SIM1 / SIM2 কল</span><span>SIP কল</span><span>ব্যালেন্স ও মিনিট</span><span>কল রেকর্ডিং (SIP)</span>
-      </div>
-    </div>
-
-    <div class="phone" aria-hidden="true">
-      <div class="screen">
-        <div class="scr-top"><span>Dial AR</span><span>● Online</span></div>
-        <div class="scr-title">কোনটা দিয়ে কল করবেন?</div>
-        <div class="scr-sub">SIM অথবা SIP বেছে নিন</div>
-        <div class="chooser">
-          <div class="ch on-sim">SIM 1<small>মোবাইল</small></div>
-          <div class="ch">SIM 2<small>মোবাইল</small></div>
-          <div class="ch on-sip">SIP<small>ইন্টারনেট</small></div>
-        </div>
-        <div class="num">01XXXXXXXXX</div>
-        <div class="bal">SIP ব্যালেন্স ও বাকি মিনিট অ্যাপেই দেখা যায়</div>
-        <div class="pad">
-          <div class="key">1</div><div class="key">2</div><div class="key">3</div>
-          <div class="key">4</div><div class="key">5</div><div class="key">6</div>
-          <div class="key">7</div><div class="key">8</div><div class="key">9</div>
-          <div class="key">*</div><div class="key">0</div><div class="key">#</div>
-        </div>
-        <div class="callbtn">📞</div>
-      </div>
-    </div>
-  </div>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14.5px;line-height:1.55;color:#232338;background:#f6f7fc;overflow-x:hidden}
+a{text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e8eaf6}
+.topin{display:flex;align-items:center;gap:10px;padding:9px 0}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#ec2c8c,#2563eb);color:#fff;display:grid;place-items:center;font-weight:900;box-shadow:0 8px 20px rgba(236,44,140,.35)}
+.top b{font-size:16px}.top small{display:block;font-size:11px;color:#6b6f8a;line-height:1.2}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center}nav a{font-size:13px;color:#3c3f5c;padding:6px 9px;border-radius:8px}nav a.dl{background:linear-gradient(90deg,#ec2c8c,#2563eb);color:#fff;font-weight:700}
+@media(max-width:600px){nav a:not(.dl){display:none}}
+.hero{position:relative;background:radial-gradient(600px 320px at 12% 0%,#ffd6ec,transparent 60%),radial-gradient(700px 380px at 92% 10%,#c7dcff,transparent 60%),linear-gradient(160deg,#fff0f7,#eef3ff 55%,#e8fbff);border-bottom:1px solid #e6e8f5;overflow:hidden}
+.heroin{display:grid;grid-template-columns:1.12fr .88fr;gap:30px;align-items:center;padding:38px 0 42px}
+@media(max-width:780px){.heroin{grid-template-columns:1fr;padding:26px 0 32px}}
+.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.pill{font-size:12.5px;font-weight:800;letter-spacing:.4px;padding:6px 14px;border-radius:999px;color:#fff}.sim{background:linear-gradient(90deg,#ec2c8c,#f97316)}.sip{background:linear-gradient(90deg,#2563eb,#06b6d4)}.ver{background:#fff;color:#7c2d8e;border:1px solid #f0c9e4}.plus{font-weight:900;color:#7c3aed}
+h1{font-size:32px;line-height:1.22;font-weight:850;letter-spacing:-.3px}h1 .pink{color:#db2777}h1 .blue{color:#2563eb}
+.sub{margin-top:10px;font-size:14.5px;color:#44475f;max-width:530px}
+.cta{margin-top:18px;display:flex;flex-direction:column;gap:10px;max-width:440px}
+.btn{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:15px;padding:13px 18px;border-radius:16px;box-shadow:0 12px 26px rgba(37,99,235,.25);transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+.btn small{display:block;font-size:11.5px;font-weight:500;opacity:.93;line-height:1.35}.btn .ic{font-size:20px}
+.btn.dl{background:linear-gradient(90deg,#ec2c8c,#7c3aed 55%,#2563eb)}.btn.tg{background:linear-gradient(90deg,#0ea5e9,#2563eb)}
+.note{font-size:12.5px;color:#7a2b55;background:#fff1f7;border:1px solid #fbcfe8;padding:9px 12px;border-radius:12px}
+.ticks{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:#44475f}.ticks span:before{content:"✓ ";color:#16a34a;font-weight:900}
+.phone{width:min(272px,84vw);margin:0 auto;background:#14142b;border-radius:36px;padding:10px;box-shadow:0 30px 60px rgba(30,27,75,.35),0 0 0 1px #2a2a4a;position:relative}
+.screen{border-radius:27px;padding:16px 14px 18px;color:#fff;min-height:430px;background:linear-gradient(180deg,#3b0764,#7e1d63 42%,#123a7d);overflow:hidden}
+.scr-top{display:flex;justify-content:space-between;font-size:10.5px;opacity:.9}.avatar{width:74px;height:74px;border-radius:50%;margin:22px auto 8px;background:radial-gradient(circle at 35% 30%,#ffd6ec,#ec2c8c 55%,#2563eb);display:grid;place-items:center;font-size:30px;border:3px solid rgba(255,255,255,.65)}
+.scr-title{text-align:center;font-size:16px;font-weight:850}.scr-sub{text-align:center;font-size:11.5px;opacity:.9}
+.chooser{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:18px}.ch{border-radius:12px;padding:9px 2px;text-align:center;font-size:12px;font-weight:850;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}.ch.on{background:linear-gradient(90deg,#ec2c8c,#2563eb)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;text-align:center}.keys span{background:rgba(255,255,255,.12);border-radius:50%;width:46px;height:46px;line-height:46px;margin:0 auto;font-weight:750}
+.callbtn{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:grid;place-items:center;font-size:24px;margin:16px auto 2px;box-shadow:0 10px 24px rgba(34,197,94,.5)}
+section{padding:38px 0 8px}h2{font-size:22px;font-weight:850;text-align:center}h2 .pink{color:#db2777}h2 .blue{color:#2563eb}.lead{text-align:center;color:#5a5e7a;font-size:13.5px;margin:6px auto 20px;max-width:560px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.gallery{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.gallery{grid-template-columns:1fr 1fr;gap:12px}}
+.shot{background:#fff;border:1px solid #e8eaf6;border-radius:22px;padding:16px 10px 14px;box-shadow:0 10px 28px rgba(35,35,56,.07);text-align:center}
+.shot .phone{width:min(190px,40vw);border-radius:28px;padding:7px;box-shadow:0 18px 36px rgba(30,27,75,.28)}
+.shot .screen{min-height:330px;border-radius:22px;padding:12px 10px}.shot h3{font-size:14px;margin-top:12px}.shot p{font-size:12px;color:#6b6f8a}
+.s2{background:linear-gradient(180deg,#082f49,#155e9c 50%,#db2777)!important}.s3{background:linear-gradient(180deg,#500f38,#b91c6e 45%,#1d4ed8)!important}.s4{background:linear-gradient(180deg,#111827,#1e3a8a 55%,#0e7490)!important}.s5{background:linear-gradient(180deg,#3b0764,#6d28d9 45%,#0369a1)!important}.s6{background:linear-gradient(180deg,#831843,#db2777 40%,#2563eb)!important}
+.row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:8px 10px;margin-top:9px;text-align:left;font-size:12px}
+.dot{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:850;background:linear-gradient(135deg,#f472b6,#60a5fa)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f472b6,#38bdf8)}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.swatches span{height:38px;border-radius:12px;border:2px solid rgba(255,255,255,.5)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:10px}@media(max-width:820px){.feats{grid-template-columns:1fr 1fr}}@media(max-width:520px){.feats{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e8eaf6;border-radius:18px;padding:17px;box-shadow:0 8px 24px rgba(35,35,56,.06)}.card .ic{font-size:22px}.card h3{font-size:14.5px;margin:7px 0 4px}.card p{font-size:12.5px;color:#5a5e7a}
+.install{background:linear-gradient(135deg,#fff0f7,#e8f2ff);border:1px solid #f0d7ea;border-radius:22px;padding:22px;margin:26px 0 38px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}@media(max-width:700px){.install{grid-template-columns:1fr}}
+.install h2{text-align:left;font-size:19px}.install ol{margin:8px 0 0 18px;font-size:13px;color:#44475f}
+footer{border-top:1px solid #e8eaf6;padding:22px 0 30px;text-align:center;font-size:12.5px;color:#6b6f8a}footer b{color:#232338}
+</style></head><body>
+<header class="top"><div class="wrap topin"><div class="logo">AR</div><div><b>Dial AR</b><small>SIM + SIP Calling App · v87</small></div>
+<nav><a href="#gallery">Screenshots</a><a href="#features">Features</a><a href="https://t.me/dialarapp">Telegram</a><a class="dl" href="https://github.com/mdabirhossen1111a-del/dialduo/releases/download/v87.0/Dial-AR-v87.apk">Download v87</a></nav></div></header>
+<div class="hero"><div class="wrap heroin"><div>
+<div class="pills"><span class="pill sim">SIM</span><span class="plus">+</span><span class="pill sip">SIP</span><span class="pill ver">Version 87 · New</span></div>
+<h1>One beautiful dialer for <span class="pink">SIM</span> &amp; <span class="blue">SIP</span> calls</h1>
+<p class="sub">Dial AR v87 brings your SIM and SIP calling together in one app — with app color &amp; photo calling, improved call quality and FEC for clearer, more stable calls.</p>
+<div class="cta">
+<a class="btn dl" href="https://github.com/mdabirhossen1111a-del/dialduo/releases/download/v87.0/Dial-AR-v87.apk"><span class="ic">⬇️</span><span>Download Dial AR v87<small>Dial-AR-v87.apk · Android · Free</small></span></a>
+<a class="btn tg" href="https://t.me/dialarapp"><span class="ic">✈️</span><span>Join on Telegram<small>Updates, help &amp; new versions — t.me/dialarapp</small></span></a>
+<div class="note">⚠️ Please <b>uninstall v68 or any older version first</b>, then install v87.</div></div>
+<div class="ticks"><span>SIM1 + SIM2</span><span>SIP account</span><span>Photo calling</span><span>FEC quality</span><span>Made by Md Abir Hossen</span></div>
+</div><div class="phone"><div class="screen"><div class="scr-top"><span>9:41</span><span>SIM · SIP ▂▄▆</span></div>
+<div class="avatar">📞</div><div class="scr-title">Dial AR</div><div class="scr-sub">SIM + SIP · Version 87</div>
+<div class="chooser"><div class="ch">SIM 1</div><div class="ch on">SIP</div><div class="ch">SIM 2</div></div>
+<div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+<div class="callbtn">📞</div></div></div></div></div>
+<section id="gallery"><div class="wrap"><h2>App <span class="pink">screenshots</span> &amp; <span class="blue">gallery</span></h2><p class="lead">A look inside Dial AR v87 — dialer, SIM/SIP choice, photo calls, contacts, call quality and app colors.</p>
+<div class="gallery">
+<div class="shot"><div class="phone"><div class="screen s2"><div class="scr-top"><span>Dialer</span><span>v87</span></div><div class="scr-title" style="margin-top:16px">01712 345678</div><div class="scr-sub">Choose how to call</div><div class="chooser"><div class="ch on">SIM 1</div><div class="ch">SIP</div><div class="ch">SIM 2</div></div><div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div><div class="callbtn">📞</div></div></div><h3>Smart Dialer</h3><p>SIM 1, SIM 2 or SIP — your choice</p></div>
+<div class="shot"><div class="phone"><div class="screen s3"><div class="scr-top"><span>Incoming</span><span>SIP</span></div><div class="avatar">👤</div><div class="scr-title">Photo Call</div><div class="scr-sub">Colourful full-screen photo</div><div class="row"><span class="dot">✓</span>Answer with photo</div><div class="row"><span class="dot">✕</span>Decline politely</div><div class="callbtn">📞</div></div></div><h3>Photo Calling</h3><p>App color &amp; contact photo</p></div>
+<div class="shot"><div class="phone"><div class="screen s4"><div class="scr-top"><span>Contacts</span><span>Search</span></div><div class="scr-title" style="margin-top:14px">Contacts</div><div class="row"><span class="dot">A</span>Abir · SIM</div><div class="row"><span class="dot">R</span>Rahim · SIP</div><div class="row"><span class="dot">S</span>Sadia · SIM 2</div><div class="row"><span class="dot">M</span>Mother · SIM 1</div></div></div><h3>Contacts</h3><p>Call anyone, any account</p></div>
+<div class="shot"><div class="phone"><div class="screen s5"><div class="scr-top"><span>Call quality</span><span>FEC</span></div><div class="scr-title" style="margin-top:16px">Clear Voice</div><div class="scr-sub">FEC error correction</div><div class="row">🎧 Audio quality</div><div class="bar"><i style="width:92%"></i></div><div class="row">📶 Network stability</div><div class="bar"><i style="width:86%"></i></div><div class="row">🛡️ Packet-loss protection</div><div class="bar"><i style="width:88%"></i></div></div></div><h3>Call Quality + FEC</h3><p>Clearer, more stable calls</p></div>
+<div class="shot"><div class="phone"><div class="screen s6"><div class="scr-top"><span>App color</span><span>Theme</span></div><div class="scr-title" style="margin-top:16px">Your Colors</div><div class="scr-sub">Pink, blue &amp; more</div><div class="swatches"><span style="background:#ec2c8c"></span><span style="background:#2563eb"></span><span style="background:#7c3aed"></span><span style="background:#06b6d4"></span><span style="background:#f97316"></span><span style="background:#22c55e"></span><span style="background:#eab308"></span><span style="background:#111827"></span></div><div class="row">🎨 Pick your app color</div><div class="row">🖼️ Set your photo</div></div></div><h3>App Color &amp; Photo</h3><p>Make Dial AR yours</p></div>
+<div class="shot"><div class="phone"><div class="screen"><div class="scr-top"><span>Recents</span><span>History</span></div><div class="scr-title" style="margin-top:14px">Recent Calls</div><div class="row"><span class="dot">↙</span>Incoming · SIP · 5 min</div><div class="row"><span class="dot">↗</span>Outgoing · SIM 1</div><div class="row"><span class="dot">↙</span>Incoming · SIM 2</div><div class="row"><span class="dot">✕</span>Missed · SIP</div></div></div><h3>Call History</h3><p>SIM &amp; SIP in one list</p></div>
+</div></div></section>
+<section id="features"><div class="wrap"><h2>Why <span class="pink">Dial</span> <span class="blue">AR?</span></h2><p class="lead">Everything you need for everyday calling — simple, fast and beautiful.</p>
+<div class="feats">
+<div class="card"><div class="ic">📱</div><h3>SIM + SIP in One App</h3><p>Call from SIM 1, SIM 2 or your SIP account without switching apps.</p></div>
+<div class="card"><div class="ic">🎨</div><h3>App Color &amp; Photo</h3><p>Colourful themes and photo calling that make every call feel personal.</p></div>
+<div class="card"><div class="ic">🎧</div><h3>Improved Call Quality</h3><p>Clearer voice with FEC (Forward Error Correction) on weak networks.</p></div>
+<div class="card"><div class="ic">⚡</div><h3>Fast &amp; Light</h3><p>A small, quick dialer that opens instantly and stays out of your way.</p></div>
+<div class="card"><div class="ic">👥</div><h3>Contacts &amp; History</h3><p>Your contacts and recent SIM/SIP calls together in one place.</p></div>
+<div class="card"><div class="ic">✈️</div><h3>Telegram Community</h3><p>Join <a href="https://t.me/dialarapp">t.me/dialarapp</a> for updates and help.</p></div>
 </div>
-
-<section>
-  <div class="wrap">
-    <h2>এক অ্যাপ, দুই ধরনের কল</h2>
-    <p class="lead">আলাদা আলাদা অ্যাপ আর লাগবে না — SIM কল আর SIP কল পাশাপাশি, একই স্ক্রিনে।</p>
-    <div class="duo">
-      <div class="duo-card sim">
-        <span class="tag">📶 SIM কল</span>
-        <h3>আপনার মোবাইলের SIM দিয়ে</h3>
-        <ul>
-          <li>SIM1 / SIM2 বেছে কল করুন অ্যাপের ভেতর থেকেই</li>
-          <li>জরুরি নম্বর 999 / 112 সরাসরি SIM দিয়ে যায়</li>
-          <li>নিজের SIM-এর মিসড কল অ্যাপেই দেখা যায়</li>
-          <li>চাইলে অ্যাপটাকে ডিফল্ট ডায়ালার করা যায়</li>
-        </ul>
-      </div>
-      <div class="duo-card sip">
-        <span class="tag">🌐 SIP কল</span>
-        <h3>ইন্টারনেট দিয়ে সস্তায় কল</h3>
-        <ul>
-          <li>নিজের SIP ID / Password দিয়ে লগইন করুন</li>
-          <li>ব্যালেন্স আর বাকি মিনিট-সেকেন্ড সরাসরি দেখুন</li>
-          <li>SIP কল রেকর্ডিং — দুই পাশের কথাই থাকে</li>
-          <li>একাধিক SIP অ্যাকাউন্টে ইনকামিং কল আসে</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>কল করা মাত্র ৩ ধাপে</h2>
-    <p class="lead">সহজ ডায়ালার — নম্বর তুলুন, বেছে নিন, কল করুন।</p>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>নম্বর ডায়াল করুন</h3><p>কন্ট্যাক্ট থেকে বেছে নিন অথবা ডায়ালপ্যাডে নম্বর তুলুন।</p></div>
-      <div class="step"><div class="n">2</div><h3>SIM / SIP বেছে নিন</h3><p>SIM1, SIM2 নাকি SIP — কল বাটনে চাপ দিলেই চুজার আসবে।</p></div>
-      <div class="step"><div class="n">3</div><h3>কল করুন</h3><p>পরিষ্কার সাউন্ডে কথা বলুন, হিস্ট্রি অ্যাপেই থেকে যাবে।</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="features">
-  <div class="wrap">
-    <h2>ফিচারসমূহ</h2>
-    <p class="lead">Version 85-তে যা যা আছে</p>
-    <div class="grid">
-      <div class="card"><div class="ic" style="background:linear-gradient(135deg,#ec2c8c,#f97316)">📶</div><h3>SIM1 / SIM2 + SIP চুজার</h3><p>প্রতিটা কলের আগে বেছে নিন কোনটা দিয়ে কল যাবে।</p></div>
-      <div class="card"><div class="ic" style="background:linear-gradient(135deg,#2563eb,#06b6d4)">💰</div><h3>ব্যালেন্স ও মিনিট</h3><p>SIP ব্যালেন্স আর বাকি মিনিট-সেকেন্ড অটোমেটিক দেখায়।</p></div>
-      <div class="card"><div class="ic" style="background:linear-gradient(135deg,#7c3aed,#ec2c8c)">🔔</div><h3>রঙিন নোটিফিকেশন</h3><p>ইনকামিং ও মিসড কলের গ্রেডিয়েন্ট নোটিফিকেশন।</p></div>
-      <div class="card"><div class="ic" style="background:linear-gradient(135deg,#059669,#06b6d4)">👥</div><h3>কন্ট্যাক্ট ও হিস্ট্রি</h3><p>ফোনের আসল কন্ট্যাক্ট আর কল হিস্ট্রি অ্যাপের ভেতরে।</p></div>
-      <div class="card"><div class="ic" style="background:linear-gradient(135deg,#dc2626,#f97316)">🎙️</div><h3>SIP কল রেকর্ডিং</h3><p>SIP কলে দুই পাশের কথাই রেকর্ড থাকে।</p></div>
-      <div class="card"><div class="ic" style="background:linear-gradient(135deg,#b45309,#dc2626)">🚨</div><h3>জরুরি কল সরাসরি SIM-এ</h3><p>999 / 112 ডায়াল করলেই সরাসরি SIM দিয়ে কল যায়।</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="notes">
-  <div class="wrap">
-    <div class="notes">
-      <h3>⚠️ ইনস্টলের আগে জেনে নিন</h3>
-      <ul>
-        <li><b>v68 বা তার আগের ভার্সন থাকলে</b> আগে পুরোনো অ্যাপটা Uninstall করুন, তারপর Version 85 নতুন করে ইনস্টল করুন।</li>
-        <li>SIP ব্যালেন্স দেখতে <b>Website password</b> দিতে হবে (SIP password আর Website password একই হলে দুই জায়গাতেই একইটা দিন)।</li>
-        <li>ইনকামিং কল ঠিকমতো পেতে অ্যাপের <b>always-on notification ON</b> রাখুন।</li>
-      </ul>
-    </div>
-
-    <div class="banner">
-      <h2>এখনই Dial AR নিন</h2>
-      <p>SIM + SIP এক অ্যাপে — Version 85 ডাউনলোড করুন, আর আপডেট পেতে Telegram চ্যানেলে জয়েন করুন। অ্যাপের আপডেট ভার্সন এই চ্যানেলে দেওয়া হবে চাইলে জয়েন হতে পারেন।</p>
-      <div class="row">
-        <a href="https://github.com/mdabirhossen1111a-del/dialduo/releases/download/v85.0/Dial-AR-v85.apk">⬇ Download Version 85</a>
-        <a class="ghost" href="https://t.me/dialarapp" target="_blank" rel="noopener noreferrer">✈️ Telegram Join</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <b>Made by Md Abir Hossen</b><br>
-  Facebook: <a href="https://www.facebook.com/mdabirhossen03">facebook.com/mdabirhossen03</a><br>
-  Dial AR • SIM + SIP এক অ্যাপে • Version 85
-</footer>
-
-</body>
-</html>
+<div class="install"><div><h2>Install Dial AR v87</h2><ol><li>Download <b>Dial-AR-v87.apk</b>.</li><li><b>Uninstall v68 or any older version first.</b></li><li>Install v87 and allow “Install unknown apps” if asked.</li></ol></div>
+<a class="btn dl" href="https://github.com/mdabirhossen1111a-del/dialduo/releases/download/v87.0/Dial-AR-v87.apk"><span class="ic">⬇️</span><span>Download v87<small>Free Android APK</small></span></a></div>
+</div></section>
+<footer><div class="wrap"><b>Dial AR v87</b> · SIM + SIP Calling App<br>Made by <b>Md Abir Hossen</b> · <a href="https://t.me/dialarapp">Join Telegram</a> · <a href="https://github.com/mdabirhossen1111a-del/dialduo/releases/tag/v87.0">Release notes</a></div></footer>
+</body></html>
