@@ -36,7 +36,8 @@ h1 .pink{color:#db2777}h1 .blue{color:#2563eb}
 .sub{margin-top:10px;font-size:15px;color:#44475f;max-width:520px}
 .sub b{color:#232338}
 .cta{margin-top:18px;display:flex;flex-direction:column;gap:10px;max-width:430px}
-.btn{display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:14px;color:#fff;font-size:15px;font-weight:700;box-shadow:0 8px 20px rgba(60,40,160,.18)}
+.btn{position:relative;z-index:2;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:rgba(14,165,233,.25);touch-action:manipulation;display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:14px;color:#fff;font-size:15px;font-weight:700;box-shadow:0 8px 20px rgba(60,40,160,.18)}
+.btn *{pointer-events:none}
 .btn small{display:block;font-size:12px;font-weight:500;opacity:.92;line-height:1.35}
 .btn .ic{font-size:20px;flex:none}
 .btn.dl{background:linear-gradient(90deg,#ec2c8c,#7c3aed 55%,#2563eb)}
@@ -110,7 +111,7 @@ footer a{color:#7dd3fc;font-weight:700}
     <nav>
       <a href="#features">ফিচার</a>
       <a href="#notes">নোট</a>
-      <a href="https://t.me/dialarapp">Telegram</a>
+      <a href="https://t.me/dialarapp" target="_blank" rel="noopener noreferrer">Telegram</a>
       <a class="dl" href="https://github.com/mdabirhossen1111a-del/dialduo/releases/download/v80.0/Dial-AR-v80.apk">⬇ Download v80</a>
     </nav>
   </div>
@@ -131,7 +132,7 @@ footer a{color:#7dd3fc;font-weight:700}
           <span class="ic">⬇️</span>
           <span>Dial AR Download করুন<small>Version 80 • SIM + SIP • Android APK</small></span>
         </a>
-        <a class="btn tg" href="https://t.me/dialarapp">
+        <a class="btn tg" href="https://t.me/dialarapp" target="_blank" rel="noopener noreferrer">
           <span class="ic">✈️</span>
           <span>Telegram Channel-এ Join করুন<small>t.me/dialarapp</small></span>
         </a>
@@ -238,7 +239,7 @@ footer a{color:#7dd3fc;font-weight:700}
       <p>SIM + SIP এক অ্যাপে — Version 80 ডাউনলোড করুন, আর আপডেট পেতে Telegram চ্যানেলে জয়েন করুন। অ্যাপের আপডেট ভার্সন এই চ্যানেলে দেওয়া হবে চাইলে জয়েন হতে পারেন।</p>
       <div class="row">
         <a href="https://github.com/mdabirhossen1111a-del/dialduo/releases/download/v80.0/Dial-AR-v80.apk">⬇ Download Version 80</a>
-        <a class="ghost" href="https://t.me/dialarapp">✈️ Telegram Join</a>
+        <a class="ghost" href="https://t.me/dialarapp" target="_blank" rel="noopener noreferrer">✈️ Telegram Join</a>
       </div>
     </div>
   </div>
